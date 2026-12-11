@@ -129,8 +129,6 @@ export async function applyStepUp(
 export interface DeviceSummary {
   persistentId: string;
   firstVisit: boolean;
-  botScore: number;
-  botFlags: string[];
   browser: string;
   os: string;
 }
@@ -180,8 +178,6 @@ export async function readDevice(): Promise<DeviceSummary | null> {
     return {
       persistentId: payload.persistentId,
       firstVisit: payload.persistentIdWasCreated,
-      botScore: payload.bot.score,
-      botFlags: payload.bot.flags,
       ...describeAgent(navigator.userAgent),
     };
   } catch {

@@ -29,15 +29,12 @@ const lower = (status: string) => status.toLowerCase().replace(/_/g, " ");
 
 export interface DeviceRead {
   firstVisit: boolean;
-  botScore: number;
   browser: string;
   os: string;
 }
 
 /** The signals read-out of this device, once per visit. */
 export function deviceEvents(device: DeviceRead): LiveInput[] {
-  const human = device.botScore < 0.5;
-
   return [
     {
       key: "sig-device",
@@ -46,15 +43,6 @@ export function deviceEvents(device: DeviceRead): LiveInput[] {
       title: device.firstVisit ? "New device fingerprinted" : "Known device",
       detail: `${device.browser} on ${device.os} · ${device.firstVisit ? "first visit" : "seen before"}`,
       code: "getDeviceFingerprintPayload() · @didit-protocol/signals",
-    },
-    {
-      key: "sig-bot",
-      tone: human ? "sig" : "stop",
-      product: "signals",
-      title: human
-        ? "Bot protection: human"
-        : "Bot protection: likely automated",
-      detail: `Score ${device.botScore.toFixed(2)} · ${device.browser} on ${device.os}`,
     },
   ];
 }
