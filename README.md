@@ -17,11 +17,13 @@ Each step names the Didit product and the call that does the work.
 ### 1. Open a shop with a passkey (Didit Authentication)
 
 A seller opens a shop in the marketplace's own page.
-Passkey comes first, with Google, Apple and an email code as fallbacks.
+Passkey comes first, with Google, Apple and an email code as fallbacks, and bot protection on the form.
+The form also shows what the Signals SDK read from the browser, as `browser on OS`.
+The SDK only collects the device fingerprint and evidence: Didit scores bots on its servers, so the demo shows no bot score.
 The app wraps the page in `<DiditAuth>` from `@didit-protocol/auth-nextjs` and lets `diditAuthProxy` serve the sign-up, callback and session routes.
 The sign-up itself is submitted as a monitored transaction, so the device is recorded from the first minute.
 
-![The Northmarket seller sign-up with Create a passkey, Google, Apple and email code options](docs/images/northmarket-marketplace-passkey-sign-up.webp)
+![The Northmarket seller sign-up with Create a passkey, Google, Apple and email code options and a Signals device callout showing the visitor's browser and OS](docs/images/northmarket-marketplace-passkey-sign-up.webp)
 
 From `middleware.ts` (lines 11-26):
 
@@ -240,7 +242,7 @@ sequenceDiagram
 | Capability | Didit product | Where in the code |
 | --- | --- | --- |
 | Passkey, Google, Apple and email-code sign-up | Authentication | `middleware.ts`, `app/layout.tsx`, `lib/didit/provider.tsx` |
-| Device fingerprint and bot score | Signals SDK | `lib/didit/browser.ts`, `lib/didit/provider.tsx` |
+| Device fingerprint (browser and OS shown in the demo; bot scoring runs server side at Didit) | Signals SDK | `lib/didit/browser.ts`, `lib/didit/provider.tsx` |
 | Seller KYB with owners and documents | Business verification | `lib/marketplace/server.ts`, `lib/marketplace/setup.ts` |
 | Payouts locked until KYB is approved | Verification decision | `lib/marketplace/status.ts` |
 | Monitored sign-ups, orders and payouts | Transaction Monitoring | `lib/marketplace/payloads.ts`, `components/northmarket/use-northmarket.ts` |
